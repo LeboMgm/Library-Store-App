@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Book</title>
+    {{ bootstrap.load_css() }}
+</head>
+<nav class="navbar bg-body-tertiary">
+    <div class="container-fluid">
+    <h1>New Book Entry</h1>
+</div>
+</nav>
+<body>
+    <form action="{{ url_for('add') }}" method="POST">
+        <div class="mb-3">
+            <label class="form-label">Book Name</label>
+            <input class="form-text" type="text" name="title">
+        </div>
+        <div>
+            <label class="form-label">Book Author</label>
+            <input class="form-text" type="text" name="author">
+        </div>
+        <div>
+            <label class="form-label">Rating</label>
+            <input class="form-range" type="range" name="rating" min="0" max="10">
+        </div>
+
+        <button class="btn btn-primary" type="submit">Add Book</button>
+    </form>
+{{ bootstrap.load_js() }}
+</body>
+</html>
